@@ -1,0 +1,48 @@
+EvalDesk 开源许可协议 v1.0
+EvalDesk Open Source License v1.0
+
+版权所有 (c) 2026 王立斌（wanglibin）
+项目地址：https://github.com/wangsir720/evaldesk
+
+本许可协议（下称「本协议」）适用于 EvalDesk 项目的源代码、文档及相关文件（下称「本软件」）。
+复制、使用、修改或分发本软件，即表示你已阅读并同意本协议全部条款。
+
+一、允许（无需申请授权）
+1. 内部使用：在个人或企业内部使用、修改本软件，用于质检、评测、研究、教学等用途。
+2. 二次开发：修改源代码并制作衍生作品，用于自身业务。
+3. 商业交付：将本软件（含修改版本）作为后端服务或应用开发平台交付给企业客户，并收取实施、部署、定制开发、培训、维保等技术服务费用。
+4. 再分发：以源代码或二进制形式分发本软件时，须随附本协议全文，并保留本软件界面及文档中的项目名称、版权声明与项目链接。
+
+二、需另行书面授权（商业授权）
+在未取得著作权人书面授权前，不得：
+1. 使用本软件源代码（含修改版本）对外运营同类多租户 SaaS / 托管服务，或将其作为云服务按用量向第三方收费；
+2. 移除、隐藏或修改本软件界面、文档中的项目名称、LOGO、版权声明与项目链接；
+3. 将本软件本身（不含交付服务）作为独立商品出售。
+
+三、禁止
+1. 用于违反中华人民共和国法律法规的活动；
+2. 删除或修改本协议及版权声明。
+
+四、免责声明
+本软件按「现状」提供，不附带任何明示或暗示的担保，包括但不限于适销性、特定用途适用性及不侵权担保。
+在任何情况下，作者或版权方均不对因使用本软件产生的任何直接、间接、附带、特殊、惩罚性或后果性损害承担责任。
+本软件的规则评分结果仅针对可机检的形式与红线，不构成对语义准确性或生产分布的保证。
+
+五、其他
+1. 本协议并非 OSI 认可的开源许可（属于 source-available 许可）。本协议未授予的权利均予保留。
+2. 商业授权咨询：请通过项目仓库 Issue 联系著作权人。
+3. 违反本协议的，著作权人有权终止授权并追究相应责任。
+
+---
+
+English summary (the Chinese text prevails)
+
+You may use, modify and distribute EvalDesk for internal purposes, and you may deliver it to
+enterprise clients (including modified versions) as a backend service or application platform,
+charging fees for implementation, deployment, customization, training and maintenance.
+You must keep this license, the project name, copyright notice and links.
+Without written permission you may NOT: (1) operate a competing multi-tenant SaaS or metered
+hosted service using this source; (2) remove or alter the project name, logo, copyright notice
+or links; (3) sell the software itself as a standalone product.
+The software is provided "AS IS", without warranty of any kind. This is a source-available
+license, not an OSI-approved open-source license.

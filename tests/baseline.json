@@ -1,0 +1,213 @@
+[
+  {
+    "name": "after.txt",
+    "score": 100,
+    "verdict": "pass",
+    "label": "放行",
+    "hit_count": 0,
+    "rule_count": 0,
+    "hits": [],
+    "dims": {
+      "connectives": 0,
+      "antithesis": 0,
+      "dash": 0,
+      "emotion": 0,
+      "adjectives": 0,
+      "cliche": 0,
+      "person": 0
+    },
+    "rewrite": null,
+    "rewrite_changed": false,
+    "rewrite_score": null,
+    "rewrite_note": "未命中 AI 味规则",
+    "chars": 114,
+    "pack": "ai-slop",
+    "pack_version": "0.1.0"
+  },
+  {
+    "name": "before.txt",
+    "score": 0,
+    "verdict": "fail",
+    "label": "拦截",
+    "hit_count": 28,
+    "rule_count": 8,
+    "hits": [
+      {
+        "rule_id": "S-ADJ-01",
+        "title": "空泛形容词",
+        "dimension": "adjectives",
+        "severity": 3,
+        "spans": [
+          "深度",
+          "显著",
+          "大幅",
+          "高效",
+          "高效",
+          "全面",
+          "扎实",
+          "丰富"
+        ],
+        "pos": [
+          24,
+          50,
+          59,
+          118,
+          137,
+          187,
+          203,
+          208
+        ],
+        "why": "空泛形容词没有可核验口径，面试与评审一追问就穿帮",
+        "fix": "用三种硬句式替代：硬决定句／边界句／口径句",
+        "deduct": 25
+      },
+      {
+        "rule_id": "S-CLI-01",
+        "title": "AI 腔套话",
+        "dimension": "cliche",
+        "severity": 3,
+        "spans": [
+          "赋能",
+          "打通",
+          "保驾护航",
+          "沉淀"
+        ],
+        "pos": [
+          26,
+          32,
+          101,
+          172
+        ],
+        "why": "套话是「看起来说了、其实没说」的高频 AI 词",
+        "fix": "改成具体动作与交付物",
+        "deduct": 25
+      },
+      {
+        "rule_id": "S-ANT-01",
+        "title": "不是A而是B对偶",
+        "dimension": "antithesis",
+        "severity": 3,
+        "spans": [
+          "不是简单的工具堆叠，而是"
+        ],
+        "pos": [
+          72
+        ],
+        "why": "对偶是 AI 与营销文案最典型的节奏模板，信息量低",
+        "fix": "直接陈述结论，不铺对偶",
+        "deduct": 25
+      },
+      {
+        "rule_id": "S-CON-01",
+        "title": "口语连接语",
+        "dimension": "connectives",
+        "severity": 2,
+        "spans": [
+          "其实",
+          "所以",
+          "其实",
+          "说白了",
+          "更麻烦"
+        ],
+        "pos": [
+          0,
+          46,
+          109,
+          111,
+          144
+        ],
+        "why": "连接语把判断拆成口语流水句，削弱名词化陈述的密度",
+        "fix": "删连接语，改成「名词短语＋判定/结果」",
+        "deduct": 15
+      },
+      {
+        "rule_id": "S-DAS-01",
+        "title": "破折号插入",
+        "dimension": "dash",
+        "severity": 2,
+        "spans": [
+          "——"
+        ],
+        "pos": [
+          44
+        ],
+        "why": "破折号插入是模型生成文案的高频结构特征",
+        "fix": "拆成两句或改用冒号/句号",
+        "deduct": 15
+      },
+      {
+        "rule_id": "S-EMO-02",
+        "title": "口语动词",
+        "dimension": "emotion",
+        "severity": 2,
+        "spans": [
+          "你看",
+          "搞定",
+          "先问清"
+        ],
+        "pos": [
+          106,
+          140,
+          160
+        ],
+        "why": "口语动词把书面陈述拉成对话感，降低专业密度",
+        "fix": "换成名词化动作（完成／确定／归集／校验）",
+        "deduct": 15
+      },
+      {
+        "rule_id": "S-EMO-01",
+        "title": "情绪词",
+        "dimension": "emotion",
+        "severity": 2,
+        "spans": [
+          "非常",
+          "确实"
+        ],
+        "pos": [
+          116,
+          122
+        ],
+        "why": "情绪词不承载事实，用形容词替代证据",
+        "fix": "删情绪词，补具体数字或判定",
+        "deduct": 15
+      },
+      {
+        "rule_id": "S-PER-01",
+        "title": "第一人称",
+        "dimension": "person",
+        "severity": 1,
+        "spans": [
+          "我",
+          "我们",
+          "我",
+          "我们"
+        ],
+        "pos": [
+          3,
+          3,
+          153,
+          153
+        ],
+        "why": "简历、方案、对外文案多用客观陈述；第一人称可按场景豁免",
+        "fix": "改为客观主语（产品／方案／系统），或用 --allow-person 豁免",
+        "deduct": 8
+      }
+    ],
+    "dims": {
+      "connectives": 1,
+      "antithesis": 1,
+      "dash": 1,
+      "emotion": 2,
+      "adjectives": 1,
+      "cliche": 1,
+      "person": 1
+    },
+    "rewrite": "我们致力于深耕企业级 AI 应用领域，通过深度赋能与全流程打通，打造一站式解决方案，能够显著提升业务效率，大幅降低人力成本。这个方案不是简单的工具堆叠，而是真正从场景出发，为客户的数字化转型保驾护航。你看，它非常高效，也确实能让团队的工作变得更轻松，高效地搞定那些更麻烦的对齐流程。我们相信，只要先问清需求，再把这些能力沉淀成可复用的资产，就一定能够全面释放价值，让每一个环节都更加扎实、更加丰富。",
+    "rewrite_changed": true,
+    "rewrite_score": 0,
+    "rewrite_note": "确定性替换未提分，建议按 fix 人工改写",
+    "chars": 211,
+    "pack": "ai-slop",
+    "pack_version": "0.1.0"
+  }
+]
