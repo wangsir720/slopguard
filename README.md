@@ -24,7 +24,7 @@
 
 ```bash
 # 1) Skill：Claude Code / Codex / Cursor
-npx skills add <owner>/slopguard
+npx skills add wangsir720/slopguard
 
 # 2) MCP Server：任意 MCP 客户端（暴露 guard_check / guard_eval / guard_regress / guard_packs）
 #    {"mcpServers": {"slopguard": {"command": "python", "args": ["/abs/path/slopguard/mcp_server.py"]}}}
@@ -69,3 +69,8 @@ python pack.py                                      # 生成 dist/slopguard.skil
 
 ## 与 EvalDesk Web 台的关系
 同一确定性内核的两种外壳：`slopguard`（Skill/CLI/MCP，主战场，拿真实复用）＋ 魔搭创空间 EvalDesk Web 台（演示门面 + 可视化回归工作台，保留）。
+
+## 作者
+王立斌 @wangsir720 · GitHub https://github.com/wangsir720/slopguard · Gitee https://gitee.com/binliwang/slopguard
+
+故事与自证见 [STORY.md](STORY.md)（本篇故事文本经 slopguard 自身检查 100 分 / 0 命中）。

@@ -15,5 +15,5 @@
 
 想用确定性脚本打分与回归门（可复现、可核验），安装 Skill/CLI：
 ```bash
-npx skills add <owner>/slopguard
+npx skills add wangsir720/slopguard
 ```
