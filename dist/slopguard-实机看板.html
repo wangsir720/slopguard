@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>slopguard · 真实 CLI 实机看板</title>
+<style>
+  :root{--bg:#f6f8fc;--card:#ffffff;--ink:#1e293b;--muted:#64748b;--blue:#2563eb;--line:#e2e8f0;--red:#dc2626;--green:#16a34a;--mono:'Cascadia Code',Consolas,monospace}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Microsoft YaHei','Segoe UI',sans-serif;line-height:1.6}
+  .wrap{max-width:960px;margin:0 auto;padding:28px 20px 48px}
+  header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:2px solid var(--blue);padding-bottom:14px;margin-bottom:22px}
+  h1{margin:0;font-size:26px;letter-spacing:.5px}
+  .sub{color:var(--muted);font-size:13px;margin-top:4px}
+  .badge{background:#eff6ff;color:var(--blue);border:1px solid #bfdbfe;border-radius:20px;padding:4px 12px;font-size:12px;white-space:nowrap}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .kpi .n{font-size:22px;font-weight:700}
+  .kpi .l{font-size:12px;color:var(--muted)}
+  .kpi.bad .n{color:var(--red)} .kpi.good .n{color:var(--green)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:18px}
+  .card h2{margin:0 0 12px;font-size:16px;color:var(--blue);border-left:3px solid var(--blue);padding-left:10px}
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .box{border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+  .box.bad{background:#fef2f2;border-color:#fecaca} .box.good{background:#f0fdf4;border-color:#bbf7d0}
+  .box .tag{font-size:12px;font-weight:700;margin-bottom:6px}
+  .box.bad .tag{color:var(--red)} .box.good .tag{color:var(--green)}
+  .box pre{margin:8px 0 0;white-space:pre-wrap;font-family:var(--mono);font-size:12px;color:#334155}
+  .cite{background:#f8fafc;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:6px;padding:10px 14px;margin-bottom:10px;font-size:13px}
+  .cite .rid{font-family:var(--mono);color:var(--blue);font-weight:700;font-size:12px}
+  .cite .row{margin-top:3px} .cite .k{color:var(--muted);font-weight:600}
+  img{display:block;max-width:100%;margin:0 auto;border:1px solid var(--line);border-radius:8px}
+  .gif{width:100%}
+  .code{background:#0f172a;color:#e2e8f0;border-radius:8px;padding:12px 16px;font-family:var(--mono);font-size:12.5px;overflow-x:auto}
+  .code .c{color:#94a3b8}
+  footer{color:var(--muted);font-size:12px;text-align:center;margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
+  @media(max-width:680px){.kpis{grid-template-columns:repeat(2,1fr)}.cmp{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>slopguard · 真实 CLI 实机看板</h1>
+      <div class="sub">中文 B 端对外文案发前质检门禁 · 逐句回指 / 依据 / 改法 / 保留边界 / 回归门 · 零第三方依赖</div>
+    </div>
+    <span class="badge">GitHub + Gitee 已推送 · 33f6686</span>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi bad"><div class="n">0 分</div><div class="l">before.txt · 拦截</div></div>
+    <div class="kpi good"><div class="n">100 分</div><div class="l">after.txt · 放行</div></div>
+    <div class="kpi"><div class="n">28 处 / 8 条</div><div class="l">before 命中</div></div>
+    <div class="kpi"><div class="n">7/7 · 6/6</div><div class="l">CLI / MCP 自检</div></div>
+  </div>
+
+  <div class="card">
+    <h2>实机演示（真实 CLI 运行帧合成 GIF）</h2>
+    <img class="gif" src="slopguard-demo.gif" alt="slopguard 实机演示 GIF">
+  </div>
+
+  <div class="card">
+    <h2>判定对比：输入一段典型 AI 味文案 → 改后回归门放行</h2>
+    <div class="cmp">
+      <div class="box bad">
+        <div class="tag">✕ before.txt · 0 分 · 拦截 · 211 字</div>
+        <pre>深度赋能、显著大幅高效提升，全面扎实丰富……
+不是简单的工具堆叠，而是……其实你看，所以
+说白了先问清需求，非常确实搞定更麻烦……</pre>
+      </div>
+      <div class="box good">
+        <div class="tag">✓ after.txt · 100 分 · 放行 · 0 命中</div>
+        <pre>名词化陈述句，逐条量化判定与结果；
+边界为公开参数估算，以厂商实测为准；
+参数仅并列不打分。</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>逐句回指样例（原文 → 依据 → 改法 → 保留边界）</h2>
+    <div class="cite">
+      <div class="rid">[S-ANT-01] 不是A而是B对偶 · 严重度 3 / -25</div>
+      <div class="row"><span class="k">回指：</span>「不是简单的工具堆叠，而是」</div>
+      <div class="row"><span class="k">依据：</span>对偶是 AI 与营销文案的高频节奏模板，信息量低</div>
+      <div class="row"><span class="k">改法：</span>直接陈述结论，不铺对偶</div>
+      <div class="row"><span class="k">保留边界：</span>保留事实纠错、范围排除或说话人自然辩白时不改</div>
+    </div>
+    <div class="cite">
+      <div class="rid">[S-ADJ-01] 空泛形容词 · 严重度 3 / -25</div>
+      <div class="row"><span class="k">回指：</span>「深度」/「显著」/「大幅」/「高效」/「全面」/「扎实」/「丰富」</div>
+      <div class="row"><span class="k">依据：</span>空泛形容词没有可核验口径，面试与评审一追问就穿帮</div>
+      <div class="row"><span class="k">改法：</span>用三种硬句式替代：硬决定句／边界句／口径句</div>
+      <div class="row"><span class="k">保留边界：</span>行业固定术语或原文有明确对象与数字支撑时保留</div>
+    </div>
+    <div class="cite">
+      <div class="rid">[S-CLI-01] AI 腔套话 · 严重度 3 / -25</div>
+      <div class="row"><span class="k">回指：</span>「赋能」/「打通」/「保驾护航」/「沉淀」</div>
+      <div class="row"><span class="k">依据：</span>套话是「看起来说了、其实没说」的高频 AI 词</div>
+      <div class="row"><span class="k">改法：</span>改成具体动作与交付物</div>
+      <div class="row"><span class="k">保留边界：</span>行业固定用语或原文有明确对象时不改</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>首帧配图</h2>
+    <img src="slopguard-hero.png" alt="slopguard 首帧配图">
+  </div>
+
+  <div class="card">
+    <h2>一键安装与调用</h2>
+    <div class="code"><span class="c"># Skill 一键安装</span>
+npx skills add wangsir720/slopguard
+
+<span class="c"># CLI 发前体检</span>
+python slopguard.py check your_copy.txt
+
+<span class="c"># 回归门（防规则/文案回退）</span>
+python slopguard.py regress examples/baseline.json examples/</div>
+  </div>
+
+  <footer>数据全部来自本地真实 CLI 运行 · 只判形式与套话、语义不打分、改不动明确转人工 · MIT</footer>
+</div>
+</body>
+</html>
