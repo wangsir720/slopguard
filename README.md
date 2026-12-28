@@ -3,6 +3,12 @@
 > 把「这份简历/方案/客户邮件能不能发」做成**可机检、可回指、给改法、可回归**的确定性门禁。
 > 零第三方依赖，Python 标准库即可。内核沿用 EvalDesk 的 `guard + regress`，场景聚焦中文 B 端职场文案。
 
+## 实机演示
+
+![slopguard 实机演示](dist/slopguard-demo.gif)
+
+> 6 帧全部来自本地真实 CLI 运行（输入 → 逐句回指/依据/改法/保留边界 → 改写后放行 → 回归门 → 批量评测），无合成结果。
+
 ## 与市面 humanizer 的区别（定位，不是功能堆砌）
 
 | | 泛化去 AI 味 Skill（Humanizer-zh / qu-ai-wei / deai-zh） | **slopguard** |
