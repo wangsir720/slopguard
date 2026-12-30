@@ -3,7 +3,7 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "slopguard"
+name = "slopguard-zh"
 version = "0.2.0"
 description = "Deterministic pre-send slop gate for Chinese B2B copy: score, cite spans, fixes, regression."
 readme = "README.md"

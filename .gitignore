@@ -4,5 +4,6 @@ __pycache__/
 dist/slopguard/
 build/
 build_out/
+build_out*/
 *.egg-info/
 .DS_Store

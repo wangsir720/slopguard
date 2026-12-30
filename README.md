@@ -36,6 +36,9 @@ python slopguard.py --pack rules/cs-reply.json check "亲亲，非常抱歉，�
 
 ## 四种形态（一键上手）
 
+> PyPI 发行名是 `slopguard-zh`（`slopguard` 与已存在的 `slop-guard` 归一化后同名，被 PyPI 拒收）；装完命令行仍叫 `slopguard` / `slopguard-mcp` / `slopguard-webhook`。
+> `pip install slopguard-zh`
+
 ```bash
 # 1) Skill：Claude Code / Codex / Cursor
 npx skills add wangsir720/slopguard

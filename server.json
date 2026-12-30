@@ -11,7 +11,7 @@
   "packages": [
     {
       "registryType": "pypi",
-      "identifier": "slopguard",
+      "identifier": "slopguard-zh",
       "version": "0.2.0",
       "transport": {
         "type": "stdio"
