@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "slopguard"
+version = "0.2.0"
+description = "Deterministic pre-send slop gate for Chinese B2B copy: score, cite spans, fixes, regression."
+readme = "README.md"
+requires-python = ">=3.8"
+authors = [{ name = "王立斌 @wangsir720" }]
+keywords = ["mcp", "mcp-server", "linter", "chinese", "ai-slop", "writing", "gate", "review"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Natural Language :: Chinese (Simplified)",
+  "Topic :: Software Development :: Quality Assurance",
+  "Topic :: Text Processing :: Linguistic",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/wangsir720/slopguard"
+Repository = "https://github.com/wangsir720/slopguard"
+"Bug Tracker" = "https://github.com/wangsir720/slopguard/issues"
+
+[project.scripts]
+slopguard = "slopguard:main"
+slopguard-mcp = "mcp_server:main"
+slopguard-webhook = "webhook_server:main"
+
+[tool.setuptools]
+py-modules = ["slopguard", "mcp_server", "webhook_server"]
+
+[tool.setuptools.data-files]
+"share/slopguard/rules" = [
+  "rules/b2b-resume.json",
+  "rules/presales.json",
+  "rules/cs-reply.json",
+]

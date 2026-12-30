@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.wangsir720/slopguard",
+  "title": "slopguard",
+  "description": "Deterministic pre-send slop gate for Chinese B2B copy: score, cite spans, fixes, regression.",
+  "repository": {
+    "url": "https://github.com/wangsir720/slopguard",
+    "source": "github"
+  },
+  "version": "0.2.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "slopguard",
+      "version": "0.2.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

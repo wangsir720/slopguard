@@ -1,11 +1,18 @@
 #!/usr/bin/env python3
 """slopguard MCP Server（零第三方依赖，stdio JSON-RPC 2.0）。
 
-把同一套确定性内核暴露成 Agent 可调用的工具：
+定位（工具层）：把同一套确定性内核暴露成 Agent 可调用的工具，
+让 Claude Code / Codex / OpenCode / QClaw 在「用户要点发送/提交」这一步
+自动发现并调用，而不是让人打开网页工作台。Web 页只是门面，工具层才是产品。
+
+工具：
   - guard_check   单条发前体检（回指 + 依据 + 改法 + 保留边界）
   - guard_eval    批量统计（拦截率 / Top 规则）
   - guard_regress 与基线比对（回归门）
   - guard_packs   列出可用规则包
+
+输出：MCP 2025-06-18 结构化输出（structuredContent = 原生 dict），Agent 可直接
+消费，无需从 text 里解析 JSON；content 保留给只读 text 的旧客户端，两者同源。
 
 配置（Claude Desktop / Cursor / Codex 的 mcp 配置）：
   {"mcpServers": {"slopguard": {"command": "python", "args": ["/abs/path/mcp_server.py"]}}}
@@ -18,7 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import slopguard as sg
 
-PROTOCOL_VERSION = "2024-11-05"
+PROTOCOL_VERSION = "2025-06-18"
 
 TOOLS = [
     {
@@ -108,9 +115,10 @@ def _dispatch(name, args):
         return {"samples": len(args["texts"]), "drift_count": len(drift), "drift": drift}
     if name == "guard_packs":
         out = []
-        for f in sorted(os.listdir(os.path.join(HERE, "rules"))):
+        rules_dir = sg.RULES_DIR
+        for f in sorted(os.listdir(rules_dir)):
             if f.endswith(".json"):
-                p = sg.load_pack(os.path.join(HERE, "rules", f))
+                p = sg.load_pack(os.path.join(rules_dir, f))
                 out.append({"file": f, "pack": p["pack"], "version": p["version"],
                             "name": p["name"], "rules": len(p["rules"])})
         return {"packs": out}
@@ -123,7 +131,7 @@ def handle(msg):
     if method == "initialize":
         return {"jsonrpc": "2.0", "id": mid, "result": {
             "protocolVersion": PROTOCOL_VERSION,
-            "capabilities": {"tools": {}},
+            "capabilities": {"tools": {"listChanged": False}},
             "serverInfo": {"name": "slopguard", "version": "0.2.0"},
         }}
     if method == "notifications/initialized":
@@ -134,8 +142,11 @@ def handle(msg):
         p = msg.get("params", {})
         try:
             res = _dispatch(p["name"], p.get("arguments", {}))
+            # 结构化输出：Agent 可直接读 structuredContent，无需解析 text 里的 JSON 字符串；
+            # content 保留给只读 text 的旧客户端，两者同源、逐字段一致（0 漂移）。
             return {"jsonrpc": "2.0", "id": mid, "result": {
                 "content": [{"type": "text", "text": json.dumps(res, ensure_ascii=False)}],
+                "structuredContent": res,
                 "isError": False,
             }}
         except Exception as e:

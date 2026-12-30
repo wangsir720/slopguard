@@ -19,7 +19,25 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DEFAULT_PACK = os.path.join(HERE, "rules", "b2b-resume.json")
+SRC_RULES = os.path.join(HERE, "rules")
+
+
+def _rules_dir():
+    """规则包目录：源码目录优先；pip 安装后回落到 wheel 的数据目录（share/slopguard/rules）。"""
+    cands = [SRC_RULES, os.path.join(sys.prefix, "share", "slopguard", "rules")]
+    try:
+        import site
+        cands.append(os.path.join(site.getuserbase(), "share", "slopguard", "rules"))
+    except Exception:
+        pass
+    for d in cands:
+        if os.path.isdir(d):
+            return d
+    return SRC_RULES
+
+
+RULES_DIR = _rules_dir()
+DEFAULT_PACK = os.path.join(RULES_DIR, "b2b-resume.json")
 
 
 def load_pack(path=DEFAULT_PACK):

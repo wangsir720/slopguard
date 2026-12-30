@@ -16,8 +16,9 @@ OUT = os.path.join(HERE, "dist")
 PKG = os.path.join(OUT, "slopguard")
 
 FILES = [
-    "SKILL.md", "slopguard.py", "mcp_server.py", "QUICKSTART.md",
-    "rules/b2b-resume.json", "agents/openai.yaml",
+    "SKILL.md", "slopguard.py", "mcp_server.py", "webhook_server.py", "QUICKSTART.md",
+    "WEBHOOK接入文档.md", "rules/b2b-resume.json", "rules/presales.json",
+    "rules/cs-reply.json", "agents/openai.yaml",
 ]
 
 
